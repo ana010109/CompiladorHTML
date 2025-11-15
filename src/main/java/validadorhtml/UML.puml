@@ -1,0 +1,109 @@
+@startuml ValidadorHTML-UML
+
+
+hide circle
+skinparam linetype ortho
+skinparam classFontSize 12
+skinparam classAttributeIconSize 0
+
+
+package "validadorhtml" {
+
+  class ValidadorHTML {
+    -TAG_PATTERN: Pattern
+    -COMMENT_PATTERN: Pattern
+    -SINGLETON_TAGS: String[]
+    +validarHTML(File): ErroLeitura
+    +contarTags(File): ListaEncadeada<ContadorDeTags>
+    -contarLinhasAte(String, int): int
+    -ehSingleton(String): boolean
+    -atualizarContador(ListaEncadeada<ContadorDeTags>, String): void
+  }
+
+  class Grafico {
+    -arquivo: File
+    -model: DefaultTableModel
+    +Grafico()
+    -initComponents(): void
+    -analisarActionPerformed(ActionEvent): void
+  }
+
+
+  class ListaEncadeada<T> {
+    -primeiro: NoLista<T>
+    +inserir(T): void
+    +estaVazia(): boolean
+    +buscar(T): NoLista<T>
+    +retirar(T): void
+    +obterComprimento(): int
+  }
+
+  class NoLista<T> {
+    -info: T
+    -proximo: NoLista<T>
+    +getInfo(): T
+    +setInfo(T): void
+    +getProximo(): NoLista<T>
+    +setProximo(NoLista<T>): void
+  }
+
+  class PilhaLista<T> {
+    -lista: ListaEncadeada<T>
+    +push(T): void
+    +pop(): T
+    +peek(): T
+  }
+
+
+  class ContadorDeTags {
+    -tag: String
+    -quantidade: int
+    +getTag(): String
+    +getQuantidade(): int
+    +incrementar(): void
+    +compareTo(ContadorDeTags): int
+  }
+
+  class ErroLeitura {
+    -linha: int
+    -tag: String
+    -mensagem: String
+    +getLinha(): int
+    +getTag(): String
+    +getMensagem(): String
+  }
+
+  class AlgoritmoQuickSort<T> {
+    +ordenar(): void
+    -quickSort(int, int): void
+    -particionar(int, int): int
+  }
+
+
+  interface Pilha<T> {
+    +push(T): void
+    +pop(): T
+    +peek(): T
+    +estaVazia(): boolean
+    +liberar(): void
+  }
+}
+
+
+ValidadorHTML --> ListaEncadeada
+ValidadorHTML --> PilhaLista
+ValidadorHTML --> ContadorDeTags
+ValidadorHTML --> ErroLeitura
+
+PilhaLista ..|> Pilha
+PilhaLista --> ListaEncadeada
+ListaEncadeada --> NoLista
+
+Grafico --> ValidadorHTML
+Grafico --> DefaultTableModel
+
+AlgoritmoQuickSort --|> OrdenacaoAbstract
+AlgoritmoQuickSort --> ContadorDeTags
+
+
+@enduml
